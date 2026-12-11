@@ -32,6 +32,7 @@
     sp15498342203763: 'media/pants-spider.mp4',  // بنطلون سبايدرمان: same treatment (no pockets)
     sp15352116838771: 'media/pants-blackcat.mp4', // بنطلون بلاك كات: same treatment (no pockets)
     sp15204424515955: 'media/pants-kittyblack.mp4', // سروال هيلو كيتي (اسود): same treatment (no pockets)
+    sp15479799677299: 'media/tee-kitty.mp4',     // تيشيرت هيلوكيتي: same treatment (white shirt: whitened with WB_LUM=.6)
   };
   all.forEach((p) => {
     const sid = String(p.id).replace(/^sp/, '');
@@ -81,7 +82,7 @@
   // the giant faded word behind a product: the first word of its name, sized to fill the width
   const giant = (p) => { const w = p.name.trim().split(/\s+/)[0]; return `<span class="giant" style="--n:${Math.max(w.length, 3)}" aria-hidden="true">${esc(w)}</span>`; };
   const obj = (p, w, lazy = true) => ANIM[p.id]
-    ? `<video class="obj live" src="${ANIM[p.id]}?v=13" poster="${im(p.pic, w)}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.name)}"></video>`
+    ? `<video class="obj live" src="${ANIM[p.id]}?v=14" poster="${im(p.pic, w)}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.name)}"></video>`
     : `<img class="obj${ANIM[p.id] ? ' live' : p.cut ? '' : ' raw'}" src="${im(p.pic, w)}" alt="${esc(p.name)}"${lazy ? ' loading="lazy"' : ''}>`;
   const price = (p) => `<span class="pr${off(p) ? ' sale' : ''}">${money(p.price)}${p.was ? `<s>${money(p.was)}</s>` : ''}</span>`;
   const item = (p, big) => `<a class="it${big ? ' big' : ''}" href="#/p/${p.id}">
