@@ -1,0 +1,132 @@
+/* DOON store v3 (2026-12-04) — "no frames".
+   White page, black text, one orange dot. No cards, boxes, borders or banners:
+   every product is a transparent cut-out floating on the page in front of a giant faded word. */
+:root{--ink:#111;--mute:#9a9a9a;--faint:#f2f2f2;--hair:#e7e7e7;--acc:#FF5A1F;--font:"IBM Plex Sans Arabic",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{background:#fff}
+body{font-family:var(--font);color:var(--ink);min-height:100svh;overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+img{display:block}
+.app{max-width:520px;margin:0 auto;min-height:100svh;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+#view{padding:calc(6px + env(safe-area-inset-top,0px)) 20px 0}
+.ico{width:23px;height:23px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* top line: search · logo · bag */
+.top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;justify-items:center;height:58px;position:relative;z-index:3}
+.top h1{font-size:16px;font-weight:600}
+.dlogo{display:block;width:74px;height:50px;background:var(--ink);-webkit-mask:url(logo.png) center/contain no-repeat;mask:url(logo.png) center/contain no-repeat}
+.ib{width:44px;height:44px;display:grid;place-items:center;position:relative}
+.ib b,.dock b{position:absolute;top:4px;left:4px;min-width:16px;height:16px;border-radius:8px;background:var(--acc);color:#fff;font-size:10px;font-weight:600;display:grid;place-items:center;padding:0 4px}
+.ib[aria-pressed=true] .ico{fill:var(--acc);stroke:var(--acc)}
+.find{display:block;margin-top:2px}
+.find input{width:100%;height:48px;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;background:none;font:inherit;font-size:16px;outline:0;text-align:center;-webkit-appearance:none;appearance:none}
+
+/* the giant faded word that sits behind a product */
+.giant{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);z-index:0;font-weight:700;line-height:1;white-space:nowrap;color:var(--faint);
+  font-size:min(calc(175vw / var(--n)),calc(900px / var(--n)),50vw,260px);pointer-events:none;-webkit-user-select:none;user-select:none}
+.obj{position:relative;z-index:1;width:100%;height:100%;object-fit:contain}
+video.obj.live{mix-blend-mode:multiply;background:transparent;pointer-events:none}
+.obj.raw{object-fit:cover;border-radius:26px}
+
+/* the stage: one product at a time, bigger than its place, reaching up over the top line */
+.stage{position:relative;z-index:1;height:min(122vw,630px);margin:-34px -20px 0}
+.act{position:absolute;inset:0;opacity:0;transform:translateY(26px) scale(.9);transition:opacity .7s,transform 1s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.act.on{opacity:1;transform:none;pointer-events:auto}
+.act .giant{transform:translate(-50%,-50%) scale(1.18);transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.act.on .giant{transform:translate(-50%,-50%)}
+.act.on .obj:not(.live){animation:bob 5.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.cap{text-align:center;margin-top:2px;min-height:150px}
+.cap a{display:block}
+.cap small{font-size:12px;color:var(--mute)}
+.cap h2{font-size:27px;font-weight:700;line-height:1.3;margin:2px 0 2px}
+.go{display:inline-grid;place-items:center;margin-top:14px;height:46px;padding:0 40px;border-radius:999px;background:var(--ink);color:#fff;font-size:15px;font-weight:600}
+.ticks{display:flex;justify-content:center;gap:6px;margin-top:18px}
+.ticks i{width:6px;height:6px;border-radius:3px;background:#dcdcdc;transition:.35s;cursor:pointer}
+.ticks i.on{width:22px;background:var(--ink)}
+
+/* sections: just words */
+.words{display:flex;gap:24px;overflow-x:auto;margin:30px -20px 0;padding:4px 20px 10px;scrollbar-width:none;position:sticky;top:0;z-index:4;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.words::-webkit-scrollbar{display:none}
+.words button{flex:none;font-size:15px;color:var(--mute);padding:10px 0 12px;position:relative;transition:color .2s}
+.words button[aria-pressed=true]{color:var(--ink);font-weight:700}
+.words button[aria-pressed=true]::after{content:"";position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}
+
+/* products: no cards, they just stand on the page */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 12px;margin-top:14px}
+.it{display:block;text-align:center;min-width:0;opacity:0;transform:translateY(28px) scale(.93);transition:opacity .7s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.it.in{opacity:1;transform:none}
+.it .ph{position:relative;aspect-ratio:3/4}
+.it .obj{transition:transform .35s}
+.it:active .obj{transform:scale(1.05)}
+.it.big{grid-column:1/-1;margin:6px 0}
+.it.big .ph{aspect-ratio:1/1.08;margin:0 -20px}
+.nm{font-size:13.5px;font-weight:500;line-height:1.5;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.it.big .nm{font-size:21px;font-weight:700}
+.pr{display:block;font-size:13px;color:var(--mute);margin-top:1px}
+.pr.sale{color:var(--acc)}
+.pr s{margin-right:7px;color:#c6c6c6}
+.it.big .pr{font-size:14px}
+.fav{position:absolute;top:2px;left:2px;z-index:2;width:36px;height:36px;display:grid;place-items:center}
+.it.big .fav{left:22px}
+.fav svg{width:19px;height:19px;fill:none;stroke:#cfcfcf;stroke-width:1.6;stroke-linejoin:round}
+.fav[aria-pressed=true] svg{fill:var(--acc);stroke:var(--acc)}
+.empty{text-align:center;color:var(--mute);padding:90px 0 12px;line-height:2}
+.foot{text-align:center;color:#cfcfcf;font-size:12px;margin-top:56px}
+
+/* product page */
+.ppbar{display:flex;justify-content:space-between;height:58px;align-items:center;position:relative;z-index:3}
+.pstage{position:relative;height:min(124vw,640px);margin:-36px -20px 0}
+.pstage .giant{transition:opacity .3s}
+.pstage.away .giant{opacity:0}
+.gallery{position:relative;z-index:1;height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.gallery::-webkit-scrollbar{display:none}
+.gallery>div{flex:0 0 100%;height:100%;scroll-snap-align:center;display:grid;place-items:center}
+.gallery .obj{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(34px) scale(.9)}}
+.gallery .shot{width:82%;aspect-ratio:1;object-fit:cover;border-radius:30px}
+.ppbody{text-align:center;padding-top:8px}
+.ppbody h2{font-size:27px;font-weight:700;line-height:1.3}
+.pline{margin-top:4px}
+.pline .pr{display:inline;font-size:17px;color:var(--ink)}
+.pline .pr.sale{color:var(--acc)}
+.offp{font-size:12px;color:var(--acc);margin-right:10px}
+.sizes{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sizes button{min-width:48px;height:48px;padding:0 14px;border-radius:24px;border:1.5px solid var(--hair);font-size:14px;transition:.2s}
+.sizes button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.sizes button:disabled{opacity:.3;text-decoration:line-through}
+.desc{margin-top:22px;font-size:14px;line-height:1.95;color:#707070}
+.link{display:inline-block;margin-top:14px;font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:4px}
+.link.center{display:table;margin:14px auto 0}
+.buy{position:sticky;bottom:0;z-index:5;margin-top:20px;padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(255,255,255,0),#fff 34%)}
+.buy.still{position:static;background:none}
+.btn{width:100%;height:58px;border-radius:29px;background:var(--ink);color:#fff;font-size:16px;font-weight:600;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn:disabled{background:#ececec;color:#a5a5a5}
+body.pp-open .app{padding-bottom:0}
+body.pp-open .dock{display:none}
+
+/* bag */
+.line{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;padding:8px 0}
+.line .obj{width:96px;height:118px}
+.mid b{display:block;font-size:14px;font-weight:600}
+.mid small{display:block;font-size:12.5px;color:var(--mute);margin:2px 0 10px}
+.qty{display:inline-flex;align-items:center;gap:14px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--hair);font-size:17px;line-height:1}
+.qty b{font-size:14px}
+.sum{font-size:14px;font-weight:600}
+.total{display:flex;justify-content:space-between;margin-top:18px;padding-top:20px;border-top:1px solid var(--hair);font-size:17px}
+.note{font-size:12px;color:var(--mute);margin-top:8px}
+
+/* the dock: three icons in one small black pill */
+.dock{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);z-index:20;display:flex;gap:4px;padding:6px;border-radius:999px;background:rgba(17,17,17,.95);box-shadow:0 12px 34px rgba(0,0,0,.2)}
+.dock a{width:52px;height:44px;border-radius:999px;display:grid;place-items:center;position:relative;transition:background .25s}
+.dock svg{width:22px;height:22px;fill:none;stroke:#8f8f8f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dock a[aria-current=page]{background:#fff}
+.dock a[aria-current=page] svg{stroke:var(--ink)}
+.dock b{top:5px;left:9px}
+.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom,0px));left:50%;transform:translate(-50%,10px);z-index:30;background:var(--ink);color:#fff;font-size:13px;padding:10px 20px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
