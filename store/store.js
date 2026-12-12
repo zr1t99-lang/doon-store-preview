@@ -1,4 +1,4 @@
-﻿// DOON store (v3, 2026-12-04): "no frames". Pure white page, no cards and no boxes. Every product is a
+// DOON store (v3, 2026-12-04): "no frames". Pure white page, no cards and no boxes. Every product is a
 // transparent cut-out that floats on the page in front of a giant faded word, so it looks like it is
 // coming out of the screen (the owner liked that on the white Santa video). One accent colour, one font.
 // Real products come from the Shopify snapshot via ../rail/shopify.js; checkout is Shopify's cart link.
@@ -32,6 +32,9 @@
     sp15498342203763: 'media/pants-spider.mp4',  // بنطلون سبايدرمان: same treatment (no pockets)
     sp15352116838771: 'media/pants-blackcat.mp4', // بنطلون بلاك كات: same treatment (no pockets)
     sp15204424515955: 'media/pants-kittyblack.mp4', // سروال هيلو كيتي (اسود): same treatment (no pockets)
+    sp15573257650547: 'media/bikini-kitty.mp4',  // بيكيني هيلو كيتي (rotating mannequin, video-matte-white.py)
+    sp15584782385523: 'media/bikini-batman.mp4', // باتمان بيكيني (rotating mannequin, video-matte-white.py)
+    sp15469755203955: 'media/tee-batman.mp4',    // تيشيرت باتمان (man + girl, feather-face)
     sp15469800980851: 'media/tee-spider.mp4',    // تيشيرت سبايدرمان (girl2 + man2, feather-face)
     sp15479799677299: 'media/tee-kitty.mp4',     // تيشيرت هيلوكيتي: same treatment (white shirt: whitened with WB_LUM=.6)
   };
@@ -83,7 +86,7 @@
   // the giant faded word behind a product: the first word of its name, sized to fill the width
   const giant = (p) => { const w = p.name.trim().split(/\s+/)[0]; return `<span class="giant" style="--n:${Math.max(w.length, 3)}" aria-hidden="true">${esc(w)}</span>`; };
   const obj = (p, w, lazy = true) => ANIM[p.id]
-    ? `<video class="obj live" src="${ANIM[p.id]}?v=15" poster="${im(p.pic, w)}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.name)}"></video>`
+    ? `<video class="obj live" src="${ANIM[p.id]}?v=16" poster="${im(p.pic, w)}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.name)}"></video>`
     : `<img class="obj${ANIM[p.id] ? ' live' : p.cut ? '' : ' raw'}" src="${im(p.pic, w)}" alt="${esc(p.name)}"${lazy ? ' loading="lazy"' : ''}>`;
   const price = (p) => `<span class="pr${off(p) ? ' sale' : ''}">${money(p.price)}${p.was ? `<s>${money(p.was)}</s>` : ''}</span>`;
   const item = (p, big) => `<a class="it${big ? ' big' : ''}" href="#/p/${p.id}">
