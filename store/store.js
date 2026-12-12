@@ -40,6 +40,7 @@
     sp15514975142259: 'media/pj-buttercup.mp4',  // بجامة بتر كب (push-in, video-matte-white.py)
     sp15556513235315: 'media/pj-bubbles.mp4',    // بجامة ببلز (push-in, video-matte-white.py)
     sp15204422713715: 'media/pj-pikmi-black.mp4', // بجامة البكمي (اسود) (push-in, video-matte-white.py)
+  sp15204422615411: 'media/pj-pikmi.mp4',       // بجامة البكمي (وردي) (push-in, video-matte-white.py)
     sp15479799677299: 'media/tee-kitty.mp4',     // تيشيرت هيلوكيتي: same treatment (white shirt: whitened with WB_LUM=.6)
   };
   all.forEach((p) => {
