@@ -36,6 +36,10 @@
     sp15584782385523: 'media/bikini-batman.mp4', // باتمان بيكيني (rotating mannequin, video-matte-white.py)
     sp15469755203955: 'media/tee-batman.mp4',    // تيشيرت باتمان (man + girl, feather-face)
     sp15469800980851: 'media/tee-spider.mp4',    // تيشيرت سبايدرمان (girl2 + man2, feather-face)
+    sp15471669510515: 'media/crop-spider.mp4',   // كروب توب سبايدرمان (push-in, video-matte-white.py)
+    sp15514975142259: 'media/pj-buttercup.mp4',  // بجامة بتر كب (push-in, video-matte-white.py)
+    sp15556513235315: 'media/pj-bubbles.mp4',    // بجامة ببلز (push-in, video-matte-white.py)
+    sp15204422713715: 'media/pj-pikmi-black.mp4', // بجامة البكمي (اسود) (push-in, video-matte-white.py)
     sp15479799677299: 'media/tee-kitty.mp4',     // تيشيرت هيلوكيتي: same treatment (white shirt: whitened with WB_LUM=.6)
   };
   all.forEach((p) => {
@@ -86,7 +90,7 @@
   // the giant faded word behind a product: the first word of its name, sized to fill the width
   const giant = (p) => { const w = p.name.trim().split(/\s+/)[0]; return `<span class="giant" style="--n:${Math.max(w.length, 3)}" aria-hidden="true">${esc(w)}</span>`; };
   const obj = (p, w, lazy = true) => ANIM[p.id]
-    ? `<video class="obj live" src="${ANIM[p.id]}?v=16" poster="${im(p.pic, w)}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.name)}"></video>`
+    ? `<video class="obj live" src="${ANIM[p.id]}?v=17" poster="${im(p.pic, w)}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.name)}"></video>`
     : `<img class="obj${ANIM[p.id] ? ' live' : p.cut ? '' : ' raw'}" src="${im(p.pic, w)}" alt="${esc(p.name)}"${lazy ? ' loading="lazy"' : ''}>`;
   const price = (p) => `<span class="pr${off(p) ? ' sale' : ''}">${money(p.price)}${p.was ? `<s>${money(p.was)}</s>` : ''}</span>`;
   const item = (p, big) => `<a class="it${big ? ' big' : ''}" href="#/p/${p.id}">
