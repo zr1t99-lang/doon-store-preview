@@ -59,6 +59,12 @@
     sp15322165412211: 'media/croc-green.mp4',    // دبدوب التمساح الاخضر: Gemini camera move from shop photo, matte-white, cut at 6.2s (matte dropped 2 crocs after)
     sp15500967870835: 'media/squishy-butter.mp4', // سكوشي الزبدة: Gemini hand squeeze from shop photo, matte-white, cropped closer
     sp15334724895091: 'media/suit-abukasha.mp4',  // بدلة ابو كشه: Gemini from checked ChatGPT ref, matte-white, cut at 8.3s
+    sp15335575683443: 'media/gun-water.mp4',       // مسدس ماي: Gemini from shop photo, LED muzzle glow per real usage videos, matte-white
+    sp15322168033651: 'media/card-birthday.mp4',   // كرت عيد ميلاد: Gemini from shop photo, lights switch on
+    sp15584607633779: 'media/bubble-medwakh.mp4',  // مدواخ الفقاعات: Gemini from shop photo, bubbles from the bowl
+    sp15500971114867: 'media/mask-led.mp4',        // ماسك يضوي: real photo, wires blink in the 3 real modes (scripts/led-blink-clip.py)
+    sp15468703908211: 'media/carlight-matcha.mp4', // إضاءة ماتشا: Gemini from shop photo, projection on the ground
+    sp15501715276147: 'media/shooter-spider.mp4',  // رشاش ماي سبايدرمان: Gemini cord-pull motion, then the real shop photo of the spray
   };
   all.forEach((p) => {
     const sid = String(p.id).replace(/^sp/, '');
