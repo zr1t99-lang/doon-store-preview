@@ -42,6 +42,23 @@
     sp15204422713715: 'media/pj-pikmi-black.mp4', // بجامة البكمي (اسود) (push-in, video-matte-white.py)
   sp15204422615411: 'media/pj-pikmi.mp4',       // بجامة البكمي (وردي) (push-in, video-matte-white.py)
     sp15479799677299: 'media/tee-kitty.mp4',     // تيشيرت هيلوكيتي: same treatment (white shirt: whitened with WB_LUM=.6)
+    sp15522181185907: 'media/mask-spider-black.mp4', // ماسك سبايدرمان الاسود: real photo wide->close (Gemini refused, still-pushin.py)
+    sp15430852346227: 'media/mask-miles.mp4',    // ماسك مايلز مورالز: real photo wide->close (still-pushin.py)
+    sp15501005029747: 'media/mask-batman.mp4',   // ماسك باتمان: real photo wide->close (still-pushin.py)
+    sp15515199865203: 'media/clip-kitty.mp4',    // مشبك هيلو كيتي: real photo wide->close (still-pushin.py)
+    sp15205553013107: 'media/socks-magnet.mp4',  // جوارب مغناطيسية: real photo wide->close (still-pushin.py)
+    sp15501022134643: 'media/socks-ostrich.mp4', // جوارب النعامة: real photo wide->close (Gemini refused, still-pushin.py)
+    sp15537155866995: 'media/crocs-kitty.mp4',   // كروكس هيلو كيتي: real photo wide->close (Gemini refused, still-pushin.py)
+    sp15501031178611: 'media/doll-stitch.mp4',   // دمية ستيتش: real photo wide->close (licensed character, still-pushin.py)
+    sp15485607281011: 'media/set-melody.mp4',    // عرض ماي ميلودي: real photo, top then shorts (still-pushin.py)
+    sp15489469153651: 'media/sound-buttons.mp4', // ازرار الصوت: real photo wide->close (still-pushin.py)
+    sp15273409184115: 'media/bubble-cig.mp4',    // زقاير فقاعات: real photo wide->close (brand pack, still-pushin.py)
+    sp15434399580531: 'media/carlight-kitty.mp4', // اضاءة ترحيبية للسيارة: real photos (projection + device), still-pushin.py
+    sp15327666504051: 'media/bear-giant.mp4',    // الدبدوب العملاق: Gemini camera move from shop photo, matte-white, cut at 6.5s (pink fringe after)
+    sp15322166231411: 'media/croc-grey.mp4',     // دبدوب التمساح الرصاصي: Gemini camera move from shop photo, matte-white, cut at 7.3s (before dissolve)
+    sp15322165412211: 'media/croc-green.mp4',    // دبدوب التمساح الاخضر: Gemini camera move from shop photo, matte-white, cut at 6.2s (matte dropped 2 crocs after)
+    sp15500967870835: 'media/squishy-butter.mp4', // سكوشي الزبدة: Gemini hand squeeze from shop photo, matte-white, cropped closer
+    sp15334724895091: 'media/suit-abukasha.mp4',  // بدلة ابو كشه: Gemini from checked ChatGPT ref, matte-white, cut at 8.3s
   };
   all.forEach((p) => {
     const sid = String(p.id).replace(/^sp/, '');
